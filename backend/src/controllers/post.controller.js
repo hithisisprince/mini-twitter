@@ -14,6 +14,7 @@ export const createPost = async (req, res) => {
       user,
       caption,
     });
+    await newPost.populate("user", "username fullName");
 
     res.status(201).json({
       success: true,
@@ -31,7 +32,7 @@ export const createPost = async (req, res) => {
 
 export const getAllPosts = async (req, res) => {
   try {
-    const posts = await postModel.find();
+    const posts = await postModel.find().populate("user", "username fullName");
     res.status(200).json({
       success: true,
       message: "All posts fetched successfullly!",
@@ -49,7 +50,7 @@ export const getAllPosts = async (req, res) => {
 export const getOnePost = async (req, res) => {
   try {
     const { id } = req.params;
-    const post = await postModel.findById(id);
+    const post = await postModel.findById(id).populate("user", "username fullName");
     if (!post) {
       return res.status(404).json({
         success: false,
