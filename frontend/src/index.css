@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@theme {
+    --font-archivo: "Archivo", sans-serif;
+    --font-inter: "Inter", sans-serif;
+    --font-dislay: "Clash Display", sans-serif;
+}
